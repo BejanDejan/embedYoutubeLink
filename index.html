@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>YouTube Video Player</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 30px;
+      }
+      input {
+        width: 400px;
+        padding: 10px;
+        font-size: 16px;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        margin-left: 10px;
+        cursor: pointer;
+      }
+      iframe {
+        margin-top: 30px;
+        width: 80%;
+        max-width: 800px;
+        height: 450px;
+        border: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>YouTube Video Player</h1>
+    <p>Paste a YouTube video URL or ID below:</p>
+
+    <input
+      type="text"
+      id="videoInput"
+      placeholder="e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    />
+    <button onclick="loadVideo()">Play Video</button>
+
+    <div id="playerContainer">
+      <iframe id="youtubePlayer" src="" allowfullscreen></iframe>
+    </div>
+
+    <script>
+      function extractVideoID(url) {
+        const regex = /(?:v=|\/)([0-9A-Za-z_-]{11})/;
+        const match = url.match(regex);
+        return match ? match[1] : url;
+      }
+
+      function loadVideo() {
+        const input = document.getElementById("videoInput").value.trim();
+        const videoId = extractVideoID(input);
+        const embedUrl = `https://www.youtube.com/embed/${videoId}`;
+        document.getElementById("youtubePlayer").src = embedUrl;
+      }
+    </script>
+  </body>
+</html>
